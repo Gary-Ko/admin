@@ -111,15 +111,15 @@ export interface SkipLogic {
 
 // 题目合规校验
 export interface QuestionComplianceCheck {
-  logicOperator: 'AND' | 'OR'
+  logicOperator: 'AND' | 'OR' // 条件和条件之间的逻辑运算符
   hardBlock?: {
     enabled: boolean
-    conditions?: any[] // 条件列表
+    conditions: ComplianceCondition[] // 条件列表
     promptMessage: string // 阻断提示语
   }
   softPrompt?: {
     enabled: boolean
-    conditions?: any[] // 条件列表
+    conditions: ComplianceCondition[] // 条件列表
     exceedCount?: number // 超过软提示次数
     blockAfterExceed: boolean // 超过次数直接阻断
     softPromptText: string // 软提示文案

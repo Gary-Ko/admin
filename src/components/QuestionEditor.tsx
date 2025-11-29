@@ -19,6 +19,7 @@ import type {
   SkipLogic,
   QuestionComplianceCheck,
   PassRule,
+  ComplianceCondition,
 } from '../types/questionnaire'
 import './QuestionEditor.css'
 
@@ -359,10 +360,12 @@ function QuestionEditor({
                       logicOperator: 'AND',
                       hardBlock: {
                         enabled: false,
+                        conditions: [],
                         promptMessage: '',
                       },
                       softPrompt: {
                         enabled: false,
+                        conditions: [],
                         exceedCount: 3,
                         blockAfterExceed: false,
                         softPromptText: '',
@@ -398,29 +401,163 @@ function QuestionEditor({
                         onChange={checked => {
                           setComplianceCheck({
                             ...complianceCheck,
-                            hardBlock: {
-                              enabled: checked,
-                              promptMessage: complianceCheck.hardBlock?.promptMessage || '',
-                            },
+                            hardBlock: checked
+                              ? {
+                                  enabled: true,
+                                  conditions: [{ questionId: '', optionIds: [] }],
+                                  promptMessage: complianceCheck.hardBlock?.promptMessage || '',
+                                }
+                              : {
+                                  enabled: false,
+                                  conditions: [],
+                                  promptMessage: '',
+                                },
                           })
                         }}
                       />
                       {complianceCheck.hardBlock?.enabled && (
-                        <div style={{ marginTop: 8 }}>
-                          <TextArea
-                            value={complianceCheck.hardBlock.promptMessage}
-                            onChange={e => {
-                              setComplianceCheck({
-                                ...complianceCheck,
-                                hardBlock: {
-                                  ...complianceCheck.hardBlock!,
-                                  promptMessage: e.target.value,
-                                },
-                              })
-                            }}
-                            placeholder="请输入阻断提示语"
-                            rows={3}
-                          />
+                        <div style={{ marginTop: 12, marginLeft: 24 }}>
+                          <Space direction="vertical" style={{ width: '100%' }} size="middle">
+                            <div>
+                              <div style={{ marginBottom: 8 }}>条件配置：</div>
+                              {(complianceCheck.hardBlock.conditions || []).map(
+                                (condition, conditionIndex) => (
+                                  <div
+                                    key={conditionIndex}
+                                    style={{
+                                      marginBottom: 8,
+                                      padding: 8,
+                                      background: '#f5f5f5',
+                                      borderRadius: 4,
+                                    }}
+                                  >
+                                    <Space direction="vertical" style={{ width: '100%' }} size="small">
+                                      <Space>
+                                        <span>题目：</span>
+                                        <Select
+                                          value={condition.questionId}
+                                          onChange={value => {
+                                            const newConditions = [
+                                              ...(complianceCheck.hardBlock?.conditions || []),
+                                            ]
+                                            newConditions[conditionIndex].questionId = value
+                                            newConditions[conditionIndex].optionIds = []
+                                            setComplianceCheck({
+                                              ...complianceCheck,
+                                              hardBlock: {
+                                                ...complianceCheck.hardBlock!,
+                                                conditions: newConditions,
+                                              },
+                                            })
+                                          }}
+                                          style={{ width: 200 }}
+                                          placeholder="请选择题目"
+                                        >
+                                          {allQuestions.map(q => (
+                                            <Select.Option key={q.questionId} value={q.questionId}>
+                                              {q.questionText.substring(0, 30)}
+                                              {q.questionText.length > 30 ? '...' : ''}
+                                            </Select.Option>
+                                          ))}
+                                        </Select>
+                                        <Button
+                                          type="link"
+                                          danger
+                                          icon={<DeleteOutlined />}
+                                          onClick={() => {
+                                            const newConditions = (
+                                              complianceCheck.hardBlock?.conditions || []
+                                            ).filter((_, i) => i !== conditionIndex)
+                                            setComplianceCheck({
+                                              ...complianceCheck,
+                                              hardBlock: {
+                                                ...complianceCheck.hardBlock!,
+                                                conditions: newConditions,
+                                              },
+                                            })
+                                          }}
+                                        />
+                                      </Space>
+                                      {condition.questionId &&
+                                        allQuestions.find(q => q.questionId === condition.questionId)
+                                          ?.options && (
+                                          <div style={{ marginLeft: 24 }}>
+                                            <span>选项：</span>
+                                            <Select
+                                              mode="multiple"
+                                              value={condition.optionIds || []}
+                                              onChange={value => {
+                                                const newConditions = [
+                                                  ...(complianceCheck.hardBlock?.conditions || []),
+                                                ]
+                                                newConditions[conditionIndex].optionIds = value
+                                                setComplianceCheck({
+                                                  ...complianceCheck,
+                                                  hardBlock: {
+                                                    ...complianceCheck.hardBlock!,
+                                                    conditions: newConditions,
+                                                  },
+                                                })
+                                              }}
+                                              style={{ width: 300 }}
+                                              placeholder="请选择选项"
+                                            >
+                                              {allQuestions
+                                                .find(q => q.questionId === condition.questionId)
+                                                ?.options?.map(opt => (
+                                                  <Select.Option
+                                                    key={opt.optionId}
+                                                    value={opt.optionId}
+                                                  >
+                                                    {opt.optionText}
+                                                  </Select.Option>
+                                                ))}
+                                            </Select>
+                                          </div>
+                                        )}
+                                    </Space>
+                                  </div>
+                                )
+                              )}
+                              <Button
+                                type="dashed"
+                                icon={<PlusOutlined />}
+                                onClick={() => {
+                                  const newConditions = [
+                                    ...(complianceCheck.hardBlock?.conditions || []),
+                                    { questionId: '', optionIds: [] },
+                                  ]
+                                  setComplianceCheck({
+                                    ...complianceCheck,
+                                    hardBlock: {
+                                      ...complianceCheck.hardBlock!,
+                                      conditions: newConditions,
+                                    },
+                                  })
+                                }}
+                                style={{ marginTop: 8 }}
+                              >
+                                添加条件
+                              </Button>
+                            </div>
+                            <div>
+                              <div style={{ marginBottom: 8 }}>阻断提示语：</div>
+                              <TextArea
+                                value={complianceCheck.hardBlock.promptMessage}
+                                onChange={e => {
+                                  setComplianceCheck({
+                                    ...complianceCheck,
+                                    hardBlock: {
+                                      ...complianceCheck.hardBlock!,
+                                      promptMessage: e.target.value,
+                                    },
+                                  })
+                                }}
+                                placeholder="请输入阻断提示语"
+                                rows={3}
+                              />
+                            </div>
+                          </Space>
                         </div>
                       )}
                     </div>
@@ -431,20 +568,152 @@ function QuestionEditor({
                         onChange={checked => {
                           setComplianceCheck({
                             ...complianceCheck,
-                            softPrompt: {
-                              enabled: checked,
-                              exceedCount: complianceCheck.softPrompt?.exceedCount || 3,
-                              blockAfterExceed:
-                                complianceCheck.softPrompt?.blockAfterExceed || false,
-                              softPromptText: complianceCheck.softPrompt?.softPromptText || '',
-                              blockPromptText: complianceCheck.softPrompt?.blockPromptText || '',
-                            },
+                            softPrompt: checked
+                              ? {
+                                  enabled: true,
+                                  conditions: [{ questionId: '', optionIds: [] }],
+                                  exceedCount: complianceCheck.softPrompt?.exceedCount || 3,
+                                  blockAfterExceed:
+                                    complianceCheck.softPrompt?.blockAfterExceed || false,
+                                  softPromptText: complianceCheck.softPrompt?.softPromptText || '',
+                                  blockPromptText: complianceCheck.softPrompt?.blockPromptText || '',
+                                }
+                              : {
+                                  enabled: false,
+                                  conditions: [],
+                                  exceedCount: 3,
+                                  blockAfterExceed: false,
+                                  softPromptText: '',
+                                  blockPromptText: '',
+                                },
                           })
                         }}
                       />
                       {complianceCheck.softPrompt?.enabled && (
-                        <div style={{ marginTop: 8 }}>
+                        <div style={{ marginTop: 12, marginLeft: 24 }}>
                           <Space direction="vertical" style={{ width: '100%' }} size="middle">
+                            <div>
+                              <div style={{ marginBottom: 8 }}>条件配置：</div>
+                              {(complianceCheck.softPrompt.conditions || []).map(
+                                (condition, conditionIndex) => (
+                                  <div
+                                    key={conditionIndex}
+                                    style={{
+                                      marginBottom: 8,
+                                      padding: 8,
+                                      background: '#f5f5f5',
+                                      borderRadius: 4,
+                                    }}
+                                  >
+                                    <Space direction="vertical" style={{ width: '100%' }} size="small">
+                                      <Space>
+                                        <span>题目：</span>
+                                        <Select
+                                          value={condition.questionId}
+                                          onChange={value => {
+                                            const newConditions = [
+                                              ...(complianceCheck.softPrompt?.conditions || []),
+                                            ]
+                                            newConditions[conditionIndex].questionId = value
+                                            newConditions[conditionIndex].optionIds = []
+                                            setComplianceCheck({
+                                              ...complianceCheck,
+                                              softPrompt: {
+                                                ...complianceCheck.softPrompt!,
+                                                conditions: newConditions,
+                                              },
+                                            })
+                                          }}
+                                          style={{ width: 200 }}
+                                          placeholder="请选择题目"
+                                        >
+                                          {allQuestions.map(q => (
+                                            <Select.Option key={q.questionId} value={q.questionId}>
+                                              {q.questionText.substring(0, 30)}
+                                              {q.questionText.length > 30 ? '...' : ''}
+                                            </Select.Option>
+                                          ))}
+                                        </Select>
+                                        <Button
+                                          type="link"
+                                          danger
+                                          icon={<DeleteOutlined />}
+                                          onClick={() => {
+                                            const newConditions = (
+                                              complianceCheck.softPrompt?.conditions || []
+                                            ).filter((_, i) => i !== conditionIndex)
+                                            setComplianceCheck({
+                                              ...complianceCheck,
+                                              softPrompt: {
+                                                ...complianceCheck.softPrompt!,
+                                                conditions: newConditions,
+                                              },
+                                            })
+                                          }}
+                                        />
+                                      </Space>
+                                      {condition.questionId &&
+                                        allQuestions.find(q => q.questionId === condition.questionId)
+                                          ?.options && (
+                                          <div style={{ marginLeft: 24 }}>
+                                            <span>选项：</span>
+                                            <Select
+                                              mode="multiple"
+                                              value={condition.optionIds || []}
+                                              onChange={value => {
+                                                const newConditions = [
+                                                  ...(complianceCheck.softPrompt?.conditions || []),
+                                                ]
+                                                newConditions[conditionIndex].optionIds = value
+                                                setComplianceCheck({
+                                                  ...complianceCheck,
+                                                  softPrompt: {
+                                                    ...complianceCheck.softPrompt!,
+                                                    conditions: newConditions,
+                                                  },
+                                                })
+                                              }}
+                                              style={{ width: 300 }}
+                                              placeholder="请选择选项"
+                                            >
+                                              {allQuestions
+                                                .find(q => q.questionId === condition.questionId)
+                                                ?.options?.map(opt => (
+                                                  <Select.Option
+                                                    key={opt.optionId}
+                                                    value={opt.optionId}
+                                                  >
+                                                    {opt.optionText}
+                                                  </Select.Option>
+                                                ))}
+                                            </Select>
+                                          </div>
+                                        )}
+                                    </Space>
+                                  </div>
+                                )
+                              )}
+                              <Button
+                                type="dashed"
+                                icon={<PlusOutlined />}
+                                onClick={() => {
+                                  const newConditions = [
+                                    ...(complianceCheck.softPrompt?.conditions || []),
+                                    { questionId: '', optionIds: [] },
+                                  ]
+                                  setComplianceCheck({
+                                    ...complianceCheck,
+                                    softPrompt: {
+                                      ...complianceCheck.softPrompt!,
+                                      conditions: newConditions,
+                                    },
+                                  })
+                                }}
+                                style={{ marginTop: 8 }}
+                              >
+                                添加条件
+                              </Button>
+                            </div>
                             <div>
                               <Space>
                                 <span>超过</span>
@@ -480,35 +749,41 @@ function QuestionEditor({
                               />
                               <span style={{ marginLeft: 8 }}>超过次数直接阻断</span>
                             </div>
-                            <TextArea
-                              value={complianceCheck.softPrompt.softPromptText}
-                              onChange={e => {
-                                setComplianceCheck({
-                                  ...complianceCheck,
-                                  softPrompt: {
-                                    ...complianceCheck.softPrompt!,
-                                    softPromptText: e.target.value,
-                                  },
-                                })
-                              }}
-                              placeholder="请输入软提示文案"
-                              rows={3}
-                            />
-                            {complianceCheck.softPrompt.blockAfterExceed && (
+                            <div>
+                              <div style={{ marginBottom: 8 }}>软提示文案：</div>
                               <TextArea
-                                value={complianceCheck.softPrompt.blockPromptText}
+                                value={complianceCheck.softPrompt.softPromptText}
                                 onChange={e => {
                                   setComplianceCheck({
                                     ...complianceCheck,
                                     softPrompt: {
                                       ...complianceCheck.softPrompt!,
-                                      blockPromptText: e.target.value,
+                                      softPromptText: e.target.value,
                                     },
                                   })
                                 }}
-                                placeholder="请输入阻断提示文案"
+                                placeholder="请输入软提示文案"
                                 rows={3}
                               />
+                            </div>
+                            {complianceCheck.softPrompt.blockAfterExceed && (
+                              <div>
+                                <div style={{ marginBottom: 8 }}>阻断提示文案：</div>
+                                <TextArea
+                                  value={complianceCheck.softPrompt.blockPromptText}
+                                  onChange={e => {
+                                    setComplianceCheck({
+                                      ...complianceCheck,
+                                      softPrompt: {
+                                        ...complianceCheck.softPrompt!,
+                                        blockPromptText: e.target.value,
+                                      },
+                                    })
+                                  }}
+                                  placeholder="请输入阻断提示文案"
+                                  rows={3}
+                                />
+                              </div>
                             )}
                           </Space>
                         </div>
