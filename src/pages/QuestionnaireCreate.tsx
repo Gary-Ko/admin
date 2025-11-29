@@ -9,13 +9,11 @@ import {
   Form,
   message,
   Typography,
-  Tooltip,
 } from 'antd'
 import {
   ArrowLeftOutlined,
   SendOutlined,
   SaveOutlined,
-  QuestionCircleOutlined,
 } from '@ant-design/icons'
 import type {
   Questionnaire,

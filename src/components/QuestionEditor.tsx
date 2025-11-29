@@ -19,7 +19,6 @@ import type {
   SkipLogic,
   QuestionComplianceCheck,
   PassRule,
-  ComplianceCondition,
 } from '../types/questionnaire'
 import './QuestionEditor.css'
 
