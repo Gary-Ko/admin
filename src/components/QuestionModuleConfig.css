@@ -1,0 +1,39 @@
+.question-module-config {
+  width: 100%;
+}
+
+.question-item {
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.question-order {
+  font-weight: bold;
+  color: #1890ff;
+  min-width: 30px;
+}
+
+.question-info {
+  flex: 1;
+}
+
+.question-text {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.question-meta {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.question-meta span {
+  margin-right: 16px;
+}
+
+.question-actions {
+  flex-shrink: 0;
+}
+

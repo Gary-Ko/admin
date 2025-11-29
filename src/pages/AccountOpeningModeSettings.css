@@ -1,0 +1,101 @@
+.account-opening-mode-settings {
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.region-selector {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.modes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mode-card {
+  border-radius: 8px;
+}
+
+.mode-card.active {
+  border: 2px solid #52c41a;
+}
+
+.mode-card:not(.active) {
+  border: 1px solid #d9d9d9;
+}
+
+.auth-steps-section {
+  margin-top: 16px;
+}
+
+.steps-header {
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.steps-hint {
+  color: #8c8c8c;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+  gap: 12px;
+}
+
+.step-order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #1890ff;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.step-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.step-actions {
+  margin-left: auto;
+}
+
+.current-mode-display {
+  margin-top: 24px;
+}
+
+.current-mode-display .ant-card {
+  border-radius: 8px;
+}
+

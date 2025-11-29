@@ -1,0 +1,65 @@
+.app-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow: auto;
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+  z-index: 99;
+}
+
+.sidebar-menu {
+  height: calc(100vh - 60px);
+  border-right: none;
+  padding-top: 8px;
+}
+
+.sidebar-menu .ant-menu-item {
+  margin: 4px 8px;
+  border-radius: 6px;
+}
+
+.sidebar-menu .ant-menu-item-selected {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.sidebar-menu .ant-menu-item-selected::after {
+  display: none;
+}
+
+.sidebar-menu .ant-menu-submenu-title {
+  margin: 4px 8px;
+  border-radius: 6px;
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.sidebar-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.control-icon {
+  font-size: 14px;
+  color: #8c8c8c;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.control-icon:hover {
+  color: #262626;
+}
+

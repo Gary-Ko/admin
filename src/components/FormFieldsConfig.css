@@ -1,0 +1,12 @@
+.form-fields-config {
+  margin-top: 16px;
+}
+
+.form-fields-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+

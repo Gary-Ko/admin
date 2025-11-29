@@ -1,0 +1,15 @@
+.questionnaire-detail-page {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.detail-card {
+  margin-bottom: 16px;
+}
+

@@ -1,0 +1,54 @@
+.account-opening-detail-settings {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.step-tabs {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.language-selector {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.config-container {
+  min-height: 400px;
+  margin-bottom: 24px;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.config-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.config-section {
+  border-radius: 8px;
+}
+
+.step-action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 0;
+  margin-top: 24px;
+}
+

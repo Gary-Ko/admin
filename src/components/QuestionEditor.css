@@ -1,0 +1,12 @@
+.question-editor {
+  width: 100%;
+}
+
+.question-editor-card {
+  margin-bottom: 16px;
+}
+
+.question-editor-card .ant-card-body {
+  padding: 16px;
+}
+

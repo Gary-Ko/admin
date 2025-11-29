@@ -1,0 +1,12 @@
+.question-module-rule-config {
+  width: 100%;
+}
+
+.rule-card {
+  margin-bottom: 16px;
+}
+
+.rule-card .ant-card-body {
+  padding: 16px;
+}
+

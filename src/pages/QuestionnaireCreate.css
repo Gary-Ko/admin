@@ -1,0 +1,47 @@
+.questionnaire-create-page {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.config-card {
+  margin-bottom: 16px;
+}
+
+/* 横向布局：基础信息和模块规则 */
+.config-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.config-row .config-card {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* 基础信息配置中的一行布局 */
+.config-card .ant-space-horizontal {
+  display: flex;
+  width: 100%;
+}
+
+.config-card .ant-space-horizontal .ant-form-item {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* 题目模块配置区域 - 占据更多空间 */
+.question-module-section {
+  margin-top: 24px;
+}
+
+.action-buttons {
+  margin-top: 24px;
+  text-align: right;
+}

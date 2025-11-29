@@ -1,0 +1,54 @@
+.filter-select {
+  width: 150px;
+}
+
+.filter-dropdown {
+  padding: 8px;
+}
+
+.filter-search {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-options-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.filter-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.filter-option:hover {
+  background-color: #f5f5f5;
+}
+
+.filter-option.selected {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.check-icon {
+  color: #52c41a;
+  font-size: 14px;
+}
+
+.filter-arrow {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.filter-empty {
+  padding: 16px;
+  text-align: center;
+  color: #8c8c8c;
+}
+

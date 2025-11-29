@@ -1,0 +1,461 @@
+.kyc-detail-page {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-content-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 80px;
+}
+
+.detail-loading,
+.detail-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.detail-header {
+  margin-bottom: 16px;
+}
+
+.detail-main-content {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+.auxiliary-info-panel {
+  width: 320px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  z-index: 5;
+}
+
+.info-card,
+.materials-card,
+.review-card,
+.history-card,
+.review-result-card,
+.tabs-card {
+  border-radius: 8px;
+}
+
+.tabs-card {
+  margin-top: 16px;
+}
+
+.tabs-card .ant-tabs-content-holder {
+  padding-top: 16px;
+}
+
+.account-opening-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.questionnaire-card,
+.account-info-card {
+  border-radius: 8px;
+}
+
+.questionnaire-header {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.questionnaire-header .label {
+  color: #8c8c8c;
+  margin-right: 8px;
+}
+
+.questionnaire-header .score {
+  font-size: 18px;
+  font-weight: 600;
+  color: #52c41a;
+}
+
+.questionnaire-modules {
+  margin-top: 16px;
+}
+
+.questionnaire-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.question-item {
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.question-title {
+  font-weight: 500;
+  color: #262626;
+  margin-bottom: 8px;
+}
+
+.question-answer,
+.question-standard,
+.question-reference {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.answer-label,
+.standard-label,
+.reference-label {
+  color: #8c8c8c;
+  margin-right: 8px;
+}
+
+.answer-value {
+  color: #262626;
+  font-weight: 500;
+}
+
+.history-more-hint {
+  margin-top: 12px;
+  text-align: center;
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.history-card .ant-table {
+  font-size: 14px;
+}
+
+.history-card .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 500;
+}
+
+.kyc-audit-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.material-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.material-label {
+  font-weight: 500;
+  color: #262626;
+}
+
+.review-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.review-result-card {
+  margin-top: 16px;
+  animation: slideIn 0.3s ease-out;
+}
+
+.review-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.review-result.passed {
+  background-color: #f6ffed;
+  border: 2px solid #52c41a;
+}
+
+.review-result.rejected {
+  background-color: #fff2f0;
+  border: 2px solid #ff4d4f;
+}
+
+.result-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.review-result.passed .result-icon {
+  color: #52c41a;
+}
+
+.review-result.rejected .result-icon {
+  color: #ff4d4f;
+}
+
+.result-text {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.review-result.passed .result-text {
+  color: #52c41a;
+}
+
+.review-result.rejected .result-text {
+  color: #ff4d4f;
+}
+
+.result-comment {
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 4px;
+  color: #595959;
+  max-width: 600px;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-status {
+  font-weight: 500;
+  color: #262626;
+}
+
+.history-detail {
+  font-size: 14px;
+  color: #8c8c8c;
+}
+
+.history-time {
+  font-size: 12px;
+  color: #bfbfbf;
+  margin-top: 4px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 固定在详情页底部的审核按钮栏（只在主内容区域内） */
+.fixed-review-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px 24px;
+  margin-top: auto;
+  width: 100%;
+}
+
+.fixed-review-bar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 辅助信息面板样式 */
+.auxiliary-info-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auxiliary-card {
+  border-radius: 8px;
+}
+
+.auxiliary-card .ant-card-head {
+  padding: 12px 16px;
+  min-height: 40px;
+}
+
+.auxiliary-card .ant-card-body {
+  padding: 16px;
+}
+
+/* 风控评分 */
+.risk-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.score-value {
+  font-size: 32px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.score-update-time {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* 历史登录IP */
+.login-ips {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-ip-item {
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.ip-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ip-address {
+  font-weight: 500;
+  color: #262626;
+}
+
+.ip-location {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.ip-time {
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+.more-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-top: 8px;
+}
+
+/* 异常行为 */
+.abnormal-behaviors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.behavior-item {
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.behavior-desc {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: #595959;
+}
+
+.behavior-time {
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+/* 同设备账户 */
+.same-device-accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.account-id {
+  color: #8c8c8c;
+  font-family: monospace;
+}
+
+.account-name {
+  color: #262626;
+  flex: 1;
+}
+
+/* 黑灰名单命中 */
+.blacklist-hits {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hit-item {
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 4px;
+}
+
+.hit-reason {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  color: #595959;
+}
+
+.hit-time {
+  font-size: 12px;
+  color: #bfbfbf;
+}
+
+/* 标签信息 */
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+

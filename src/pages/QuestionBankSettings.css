@@ -1,0 +1,38 @@
+.question-bank-settings {
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+}
+
+.pool-list-card,
+.question-list-card {
+  border-radius: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #8c8c8c;
+  padding: 40px 0;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+@media (max-width: 1200px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+

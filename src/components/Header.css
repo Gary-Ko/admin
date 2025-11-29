@@ -1,0 +1,65 @@
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  height: 64px;
+  line-height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.collapse-btn {
+  font-size: 18px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #262626;
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  margin-left: 16px;
+  font-size: 14px;
+}
+
+.header-tabs {
+  margin-left: 24px;
+}
+
+.header-tabs .ant-tabs-nav {
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 200px;
+}
+
+.header-right .ant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+

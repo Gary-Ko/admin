@@ -1,0 +1,76 @@
+.protocol-module-config {
+  margin-top: 16px;
+}
+
+.prefix-text-config {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prefix-text-config .label {
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.add-protocol-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.add-protocol-header {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.protocol-list-section {
+  margin-top: 24px;
+}
+
+.protocol-list-header {
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.protocol-count {
+  color: #8c8c8c;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.protocol-item {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.drag-handle {
+  cursor: move;
+  color: #8c8c8c;
+  font-size: 16px;
+  user-select: none;
+}
+
+.protocol-name {
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.protocol-url {
+  flex: 1;
+  color: #8c8c8c;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  margin-left: auto;
+}
+
